@@ -1,0 +1,93 @@
+%% main.tex -- Two-column formula sheet with conditions, v1.0 (2027-01-01)
+%% Copyright 2027 Yagiyama Press
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version. The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% This work has the LPPL maintenance status `author-maintained'.
+% This work consists of the file main.tex.
+%
+% This file is exempt from conditions 6b and 6d of the license: you may share
+% a sheet you made from it without listing your changes or adding the original.
+% What you type into the sheet, and the PDF, are yours. No credit is needed.
+%
+% HOW TO USE: change the title, then replace the entries below
+% "YOUR SHEET STARTS HERE". Works with pdfLaTeX, XeLaTeX and LuaLaTeX.
+% About 35 entries of this size fit on one page. A longer sheet runs on to page 2.
+
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.5in]{geometry} % or a4paper
+\usepackage{iftex}
+\iftutex\else\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+
+% ----- layout ---------------------------------------------------------------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.3in}
+\setlength{\columnseprule}{0.4pt}
+
+% \sheettitle{left}{right}
+\newcommand{\sheettitle}[2]{{\Large\bfseries #1}\hfill #2\par
+  \vspace{2pt}\hrule\vspace{4pt}}
+
+% \topic{heading}
+\newcommand{\topic}[1]{\pagebreak[1]\vspace{8pt plus 3pt minus 2pt}%
+  {\large\bfseries #1\par}\nopagebreak\vspace{6pt}}
+
+% \entry{name}{formula without $ signs}{condition, or leave empty}
+% The condition is set at the right edge. It moves to a new line if the name
+% and the condition do not fit on one line.
+\newcommand{\entry}[3]{%
+  \parbox{\linewidth}{{\textbf{#1}%
+    \if\relax\detokenize{#3}\relax\else
+      \unskip\nobreak\hfil\penalty50\hskip1.5em\hbox{}\nobreak\hfil
+      \textit{#3}\parfillskip=0pt \finalhyphendemerits=0
+    \fi\par}\vspace{2pt}%
+    \hspace*{1.2em}$\displaystyle #2$\par}%
+  \par\vspace{5pt plus 2pt minus 1pt}}
+% ----------------------------------------------------------------------------
+
+\begin{document}
+% ===== YOUR SHEET STARTS HERE =====
+\sheettitle{Probability Basics}{Course, name, date}
+\begin{multicols}{2}
+\raggedcolumns
+
+\topic{Events}
+\entry{Complement}{P(A^{c})=1-P(A)}{}
+\entry{Union}{P(A\cup B)=P(A)+P(B)-P(A\cap B)}{}
+\entry{Conditional probability}{P(A\mid B)=\frac{P(A\cap B)}{P(B)}}{$P(B)>0$}
+\entry{Product rule}{P(A\cap B)=P(A)\,P(B)}{$A$, $B$ independent}
+\entry{Total probability}{P(A)=\sum_{i}P(A\mid B_i)\,P(B_i)}{$B_i$ a partition, all $P(B_i)>0$}
+\entry{Bayes' rule}{P(B\mid A)=\frac{P(A\mid B)\,P(B)}{P(A)}}{$P(A)>0$, $P(B)>0$}
+
+\topic{Mean and variance}
+\entry{Mean, discrete}{E[X]=\sum_{x}x\,P(X=x)}{the sum converges absolutely}
+\entry{Mean, continuous}{E[X]=\int_{-\infty}^{\infty}x\,f(x)\,dx}{density $f$, $E|X|<\infty$}
+\entry{Linearity}{E[aX+bY]=a\,E[X]+b\,E[Y]}{finite means; independence not needed}
+\entry{Variance}{\operatorname{Var}(X)=E[X^{2}]-E[X]^{2}}{$E[X^{2}]<\infty$}
+\entry{Shift and scale}{\operatorname{Var}(aX+b)=a^{2}\operatorname{Var}(X)}{$E[X^{2}]<\infty$}
+\entry{Covariance}{\operatorname{Cov}(X,Y)=E[XY]-E[X]\,E[Y]}{$E[X^{2}],E[Y^{2}]<\infty$}
+\entry{Variance of a sum}{\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)
+  +2\operatorname{Cov}(X,Y)}{$E[X^{2}],E[Y^{2}]<\infty$}
+\entry{Sum, uncorrelated}{\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)}{$\operatorname{Cov}(X,Y)=0$, e.g.\ independent}
+
+\topic{Distributions: formula, mean, variance}
+\entry{Binomial}{P(X=k)=\binom{n}{k}p^{k}(1-p)^{n-k},\quad np,\quad np(1-p)}{$k=0,1,\dots,n$, $0\le p\le1$}
+\entry{Geometric}{P(X=k)=(1-p)^{k-1}p,\quad \frac{1}{p},\quad \frac{1-p}{p^{2}}}{$k=1,2,\dots$, $0<p<1$}
+\entry{Poisson}{P(X=k)=e^{-\lambda}\frac{\lambda^{k}}{k!},\quad \lambda,\quad \lambda}{$k=0,1,\dots$, $\lambda>0$}
+\entry{Uniform}{f(x)=\frac{1}{b-a},\quad \frac{a+b}{2},\quad \frac{(b-a)^{2}}{12}}{$a\le x\le b$, $a<b$}
+\entry{Exponential}{f(x)=\lambda e^{-\lambda x},\quad \frac{1}{\lambda},\quad \frac{1}{\lambda^{2}}}{$x\ge0$, $\lambda>0$}
+\entry{Normal}{f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-(x-\mu)^{2}/(2\sigma^{2})},\quad \mu,\quad \sigma^{2}}{$x$ real, $\sigma>0$}
+
+\topic{Bounds and limits}
+\entry{Markov}{P(X\ge a)\le\frac{E[X]}{a}}{$X\ge0$, $a>0$}
+\entry{Chebyshev}{P(|X-\mu|\ge k\sigma)\le\frac{1}{k^{2}}}{$k>0$, $0<\sigma<\infty$}
+\entry{Central limit theorem}{\frac{\bar X_n-\mu}{\sigma/\sqrt n}\to N(0,1)\ \text{in distribution}}{independent, same distribution, $0<\sigma<\infty$}
+
+\end{multicols}
+\end{document}
